@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-academy-navy: #102956;
+  --color-academy-blue: #1d4ed8;
+  --color-academy-gold: #fbbf24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
