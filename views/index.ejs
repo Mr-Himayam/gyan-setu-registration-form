@@ -98,7 +98,8 @@
                     <p class="mt-3 text-sm leading-6 text-slate-600 sm:text-base">Share a few details to take part in the CBSE Class 10 Free Test Series. Fields marked <span class="font-bold text-rose-600" aria-label="required">*</span> are required.</p>
                 </div>
 
-                <form id="registration-form" class="space-y-5" method="post" aria-describedby="form-note">
+                <form id="registration-form" action="/register" class="space-y-5" method="post" aria-describedby="form-note">
+                    <p id="form-note" class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-900">Submitting this form sends your details to Gyan Setu Academy for registration.</p>
                     <fieldset class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_40px_-32px_rgba(15,23,42,0.35)] sm:p-8">
                         <legend class="sr-only">Student information</legend>
                         <div class="mb-5 flex items-start gap-4">
@@ -111,27 +112,32 @@
                             <div>
                                 <label for="student-name" class="mb-2 block text-sm font-semibold text-slate-700">Student's full name <span class="text-rose-600" aria-hidden="true">*</span></label>
                                 <input id="student-name" name="studentName" type="text" autocomplete="name" placeholder="Enter student's full name" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="studentName-error" data-field-error="studentName" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div>
                                 <label for="father-name" class="mb-2 block text-sm font-semibold text-slate-700">Father's name <span class="text-rose-600" aria-hidden="true">*</span></label>
                                 <input id="father-name" name="fatherName" type="text" autocomplete="off" placeholder="Enter father's full name" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="fatherName-error" data-field-error="fatherName" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div>
                                 <label for="mother-name" class="mb-2 block text-sm font-semibold text-slate-700">Mother's name</label>
                                 <input id="mother-name" name="motherName" type="text" autocomplete="off" placeholder="Enter mother's full name" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="motherName-error" data-field-error="motherName" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div>
-                                <label for="date-of-birth" class="mb-2 block text-sm font-semibold text-slate-700">Date of birth</label>
-                                <input id="date-of-birth" name="dateOfBirth" type="date" autocomplete="bday" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <label for="date-of-birth" class="mb-2 block text-sm font-semibold text-slate-700">Date of birth <span class="text-rose-600" aria-hidden="true">*</span></label>
+                                <input id="date-of-birth" name="dateOfBirth" type="date" autocomplete="bday" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="dateOfBirth-error" data-field-error="dateOfBirth" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div class="sm:col-span-2">
-                                <label for="gender" class="mb-2 block text-sm font-semibold text-slate-700">Gender</label>
-                                <select id="gender" name="gender" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <label for="gender" class="mb-2 block text-sm font-semibold text-slate-700">Gender <span class="text-rose-600" aria-hidden="true">*</span></label>
+                                <select id="gender" name="gender" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
                                     <option value="">Select gender</option>
                                     <option value="male">Male</option>
                                     <option value="female">Female</option>
                                     <option value="other">Other</option>
                                 </select>
+                                <p id="gender-error" data-field-error="gender" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                         </div>
                     </fieldset>
@@ -147,22 +153,25 @@
                         <div class="grid gap-5 sm:grid-cols-2">
                             <div>
                                 <label for="class" class="mb-2 block text-sm font-semibold text-slate-700">Class</label>
-                                <select id="class" name="class" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <select id="class" name="class" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
                                     <option value="10" selected>Class 10</option>
                                 </select>
+                                <p id="class-error" data-field-error="class" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div>
-                                <label for="board" class="mb-2 block text-sm font-semibold text-slate-700">Board</label>
-                                <select id="board" name="board" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <label for="board" class="mb-2 block text-sm font-semibold text-slate-700">Board <span class="text-rose-600" aria-hidden="true">*</span></label>
+                                <select id="board" name="board" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
                                     <option value="">Select board</option>
                                     <option value="cbse">CBSE</option>
                                     <option value="bihar-board">Bihar Board</option>
                                     <option value="other">Other</option>
                                 </select>
+                                <p id="board-error" data-field-error="board" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div class="sm:col-span-2">
                                 <label for="school-name" class="mb-2 block text-sm font-semibold text-slate-700">School name <span class="text-rose-600" aria-hidden="true">*</span></label>
                                 <input id="school-name" name="schoolName" type="text" autocomplete="organization" placeholder="Enter the name of your school" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="schoolName-error" data-field-error="schoolName" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div class="sm:col-span-2">
                                 <label for="medium" class="mb-2 block text-sm font-semibold text-slate-700">Medium of study</label>
@@ -171,9 +180,10 @@
                                     <option value="english">English</option>
                                     <option value="hindi">Hindi</option>
                                 </select>
+                                <p id="medium-error" data-field-error="medium" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <fieldset class="sm:col-span-2">
-                                <legend class="mb-3 block text-sm font-semibold text-slate-700">Subjects interested in <span class="text-xs font-normal text-slate-500">(select all that apply)</span></legend>
+                                <legend class="mb-3 block text-sm font-semibold text-slate-700">Subjects interested in <span class="text-xs font-normal text-slate-500">(select all that apply)</span><span class="text-rose-600" aria-hidden="true">*</span></legend>
                                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                     <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50"><input class="size-4 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="subjects" value="mathematics"><span>Mathematics</span></label>
                                     <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50"><input class="size-4 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="subjects" value="science"><span>Science</span></label>
@@ -181,6 +191,7 @@
                                     <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50"><input class="size-4 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="subjects" value="english"><span>English</span></label>
                                     <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-3 text-sm text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50"><input class="size-4 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="subjects" value="hindi"><span>Hindi</span></label>
                                 </div>
+                                <p id="subjects-error" data-field-error="subjects" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </fieldset>
                         </div>
                     </fieldset>
@@ -197,14 +208,17 @@
                             <div>
                                 <label for="student-mobile" class="mb-2 block text-sm font-semibold text-slate-700">Student's mobile number <span class="text-rose-600" aria-hidden="true">*</span></label>
                                 <input id="student-mobile" name="studentMobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit mobile number without spaces" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="studentMobile-error" data-field-error="studentMobile" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div>
                                 <label for="parent-mobile" class="mb-2 block text-sm font-semibold text-slate-700">Parent's mobile number <span class="text-rose-600" aria-hidden="true">*</span></label>
                                 <input id="parent-mobile" name="parentMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit mobile number without spaces" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="parentMobile-error" data-field-error="parentMobile" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                             <div class="sm:col-span-2">
                                 <label for="whatsapp-number" class="mb-2 block text-sm font-semibold text-slate-700">WhatsApp number <span class="text-xs font-normal text-slate-500">(optional)</span></label>
                                 <input id="whatsapp-number" name="whatsappNumber" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit WhatsApp number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit mobile number without spaces" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                                <p id="whatsappNumber-error" data-field-error="whatsappNumber" class="mt-1 hidden text-sm text-rose-700" role="alert"></p>
                             </div>
                         </div>
                     </fieldset>
@@ -220,11 +234,11 @@
                         <div class="space-y-4">
                             <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-700 transition hover:border-blue-200 hover:bg-blue-50/40">
                                 <input class="mt-1 size-4 shrink-0 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="informationConfirmation" value="confirmed" required>
-                                <span>I confirm that all the information provided above is correct. <span class="text-rose-600" aria-hidden="true">*</span></span>
+                                <span>I confirm that all the information provided above is correct. <span class="text-rose-600" aria-hidden="true">*</span><span id="informationConfirmation-error" data-field-error="informationConfirmation" class="mt-1 hidden text-sm text-rose-700" role="alert"></span></span>
                             </label>
                             <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-700 transition hover:border-blue-200 hover:bg-blue-50/40">
                                 <input class="mt-1 size-4 shrink-0 accent-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="checkbox" name="rulesAgreement" value="agreed" required>
-                                <span>I agree to follow the rules and regulations of Gyan Setu Academy's Free Test Series. <span class="text-rose-600" aria-hidden="true">*</span></span>
+                                <span>I agree to follow the rules and regulations of Gyan Setu Academy's Free Test Series. <span class="text-rose-600" aria-hidden="true">*</span><span id="rulesAgreement-error" data-field-error="rulesAgreement" class="mt-1 hidden text-sm text-rose-700" role="alert"></span></span>
                             </label>
                         </div>
                     </fieldset>
@@ -236,7 +250,7 @@
                             <svg viewBox="0 0 20 20" class="ml-2 size-5 fill-none stroke-current" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></svg>
                         </button>
                     </div>
-                    <noscript><p class="text-center text-sm text-slate-600">JavaScript is required for this frontend-only preview. No information will be sent.</p></noscript>
+                    <noscript><p class="text-center text-sm text-slate-600">Enable JavaScript to submit your registration and see field-specific validation feedback.</p></noscript>
                 </form>
             </div>
         </section>
@@ -304,15 +318,146 @@
             }
         });
 
-        document.getElementById("registration-form").addEventListener("submit", (event) => {
+        const registrationForm = document.getElementById("registration-form");
+        const formStatus = document.getElementById("form-status");
+        const submitButton = document.getElementById("submit-registration");
+        const fieldErrorElements = Array.from(registrationForm.querySelectorAll("[data-field-error]"));
+
+        function getFieldControls(name) {
+            return Array.from(registrationForm.elements).filter((control) => control.name === name);
+        }
+
+        function showFieldError(name, message) {
+            const errorElement = fieldErrorElements.find((element) => element.dataset.fieldError === name);
+            if (!errorElement) return;
+
+            errorElement.textContent = message;
+            errorElement.classList.remove("hidden");
+            errorElement.classList.add("block");
+
+            getFieldControls(name).forEach((control) => {
+                control.setAttribute("aria-invalid", "true");
+                const descriptions = (control.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+                if (!descriptions.includes(errorElement.id)) descriptions.push(errorElement.id);
+                control.setAttribute("aria-describedby", descriptions.join(" "));
+            });
+        }
+
+        function clearFieldError(name) {
+            const errorElement = fieldErrorElements.find((element) => element.dataset.fieldError === name);
+            if (!errorElement) return;
+
+            errorElement.textContent = "";
+            errorElement.classList.add("hidden");
+            errorElement.classList.remove("block");
+
+            getFieldControls(name).forEach((control) => {
+                control.removeAttribute("aria-invalid");
+                const descriptions = (control.getAttribute("aria-describedby") || "")
+                    .split(/\s+/)
+                    .filter((description) => description && description !== errorElement.id);
+                if (descriptions.length) {
+                    control.setAttribute("aria-describedby", descriptions.join(" "));
+                } else {
+                    control.removeAttribute("aria-describedby");
+                }
+            });
+        }
+
+        function showFormStatus(message, isSuccess) {
+            formStatus.textContent = message;
+            formStatus.classList.remove(
+                "hidden",
+                "border-amber-200",
+                "bg-amber-50",
+                "text-amber-950",
+                "border-emerald-200",
+                "bg-emerald-50",
+                "text-emerald-950"
+            );
+            formStatus.classList.add(
+                "border",
+                isSuccess ? "border-emerald-200" : "border-amber-200",
+                isSuccess ? "bg-emerald-50" : "bg-amber-50",
+                isSuccess ? "text-emerald-950" : "text-amber-950"
+            );
+            formStatus.focus();
+        }
+
+        function handleFieldEdit(event) {
+            const name = event.target.name;
+            if (!name) return;
+
+            formStatus.classList.add("hidden");
+            if (name === "subjects") {
+                if (getFieldControls("subjects").some((control) => control.checked)) {
+                    clearFieldError("subjects");
+                }
+                return;
+            }
+
+            if (event.target.validity.valid) {
+                clearFieldError(name);
+            } else if (event.target.getAttribute("aria-invalid") === "true") {
+                showFieldError(name, event.target.validationMessage);
+            }
+        }
+
+        registrationForm.addEventListener("invalid", (event) => {
+            if (event.target.name) {
+                showFieldError(event.target.name, event.target.validationMessage);
+            }
+            if (!getFieldControls("subjects").some((control) => control.checked)) {
+                showFieldError("subjects", "Select at least one subject.");
+            }
+        }, true);
+        registrationForm.addEventListener("input", handleFieldEdit);
+        registrationForm.addEventListener("change", handleFieldEdit);
+
+        registrationForm.addEventListener("submit", async (event) => {
             event.preventDefault();
-            const status = document.getElementById("form-status");
-            status.textContent = "This is a frontend-only preview. Your details have not been sent or saved. Please contact the academy directly to register.";
-            status.classList.remove("hidden");
-            status.focus();
+            formStatus.classList.add("hidden");
+
+            if (!getFieldControls("subjects").some((control) => control.checked)) {
+                showFieldError("subjects", "Select at least one subject.");
+                getFieldControls("subjects")[0].focus();
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.setAttribute("aria-busy", "true");
+
+            try {
+                const response = await fetch(registrationForm.action, {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body: new URLSearchParams(new FormData(registrationForm))
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    Object.entries(result.errors || {}).forEach(([name, message]) => {
+                        showFieldError(name, message);
+                    });
+                    showFormStatus(result.message || "Please correct the highlighted fields.", false);
+                    return;
+                }
+
+                registrationForm.reset();
+                showFormStatus(result.message, true);
+            } catch (error) {
+                console.error("Registration request failed:", error);
+                showFormStatus("Unable to submit the registration right now. Please try again.", false);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.removeAttribute("aria-busy");
+            }
         });
 
-        document.getElementById("submit-registration").disabled = false;
+        submitButton.disabled = false;
         document.getElementById("current-year").textContent = new Date().getFullYear();
     </script>
 </body>
